@@ -229,7 +229,7 @@ pytest
 
 For issues and questions:
 - Open an issue on GitHub
-- Email: meghanigorav@example.com
+- Email: ameerquershi@example.com
 
 ---
 
