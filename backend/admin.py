@@ -278,10 +278,6 @@ def get_admin_metrics(_: str = Depends(require_admin_user_id)):
                 messages_count = 0
     total_threads=0
     # total_threads = _compute_thread_and_message_stats()
-    print("METRICS DEBUG →", {
-    "threads": total_threads,
-    "totals": totals,
-    })
     return MetricsResponse(
         total_users=totals[0] or 0,
         premium_users=totals[1] or 0,

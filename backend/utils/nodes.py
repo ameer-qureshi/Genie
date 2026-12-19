@@ -192,8 +192,6 @@ def chat_node(state: ChatState, config: RunnableConfig):
         # put token into state so tools can use it
         state["personal_access_token"] = github_token_val
 
-    print("Github Token is:---------------------------------",github_token_val)
-
     # ---------- system rules ----------
     plan_rules = f"""
 You are Genie, an AI coding assistant.
@@ -301,17 +299,6 @@ General:
     # ---------- plan-aware tools ----------
     allowed_tools = get_tools_for_plan(user_plan)
     llm_with_tools = tool_llm.bind_tools(allowed_tools)
-
-    # debug (optional)
-    print("--- FINAL MESSAGES SENT TO LLM ---")
-    for m in final_messages:
-        content = getattr(m, "content", "")
-        print(type(m).__name__, "LEN:", len(content))
-        print(content[:5000])
-        print("----------------------------------------")
-
-    total_tokens = sum(count_tokens_text(getattr(m, "content", "")) for m in final_messages)
-    print(f"final messages: {len(final_messages)} messages, total tokens: {total_tokens}")
 
     # ---------- invoke ----------
     response = llm_with_tools.invoke(final_messages)

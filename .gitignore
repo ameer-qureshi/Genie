@@ -1,10 +1,8 @@
-# Environment variables - be explicit
+# Environment variables
 .env
 *.env
 .env.*
 !.env.example
-.env.local
-.env.*.local
 
 # Python
 __pycache__/
@@ -12,18 +10,31 @@ __pycache__/
 *$py.class
 *.so
 venv/
+.venv/
 env/
 ENV/
+
+# Node
+node_modules/
+dist/
+build/
+*.log
 
 # Terraform
 terraform.tfvars
 *.tfstate
 *.tfstate.*
+*.tfstate.d/
 .terraform/
 .terraform.lock.hcl
 
-# Uploaded projects
+# Backend runtime data
 uploaded_projects/
-
-# Thread data
 thread_titles.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

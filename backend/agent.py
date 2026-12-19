@@ -19,7 +19,6 @@ _stack = ExitStack()
 checkpointer = None
 if DB_URI:
     try:
-        print(f"[checkpoint] Trying PostgresSaver with DB_URI={DB_URI!r}")
         checkpointer = _stack.enter_context(PostgresSaver.from_conn_string(DB_URI))
         # safe to call; creates tables if missing
         checkpointer.setup()
